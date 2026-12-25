@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.0.0
+
+- Rebuild the pattern list on published measurements. It goes from 26 patterns to 13 and adds noun-heavy sentences, even rhythm, approving words, and a stiff voice. The [evidence page](docs/evidence-20261225.md) names the source for each pattern.
+- Drop the rules against repeated openings, the passive voice, "in order to", hyphens, and curly quotes. People use these about as often as models do, or more often, so removing them gained nothing.
+- Put protection of the source first, and end every edit with a comparison in both directions: what it added, and what it lost.
+- Return one finished text for pasted input. The earlier default printed a draft, a review, and a final version.
+- Allow an unchanged return when nothing needs an edit.
+- Move the rules for papers, manuals, figures, and audits into `references/papers-and-docs.md`, which the skill reads for those texts.
+- Cap `SKILL.md` at 1,800 words.
+
 ## 3.4.9
 
 - Review quantitative passages against their exhibits and record section-level decisions when requested. Recheck numerical claims in the abstract for standalone interpretation.

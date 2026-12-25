@@ -2,15 +2,14 @@
 
 Read these examples when a rewrite loses useful detail or needs to match a supplied voice. They illustrate editorial decisions; they are not factual research or evidence of authorship.
 
-## Keep the writer's reaction
+## Leave a good passage alone
 
-**Before:**
+**Source:**
 > I was impressed by the demo, but I am not sure the results will hold on our data. I want to try it on last month's sample before choosing a tool.
 
-**After:**
-> The demo impressed me, but I want to try it on last month's sample before choosing a tool. I am not sure its results will hold on our data.
+**Result:** unchanged.
 
-The uncertainty, proposed sample, and decision remain. The rewrite adds no new experience or sentiment. In technical prose, first person may identify who made a judgment or performed an action; follow the document's conventions and the author's preference.
+The writer gives a reaction, a doubt, and a plan in plain words. A new version could only sound less like the writer. In technical prose, the first person may show who judged or acted; follow the conventions of the document and the author's preference.
 
 ## A single author who excludes first person
 
