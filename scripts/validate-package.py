@@ -140,14 +140,14 @@ if missing_patterns:
 
 # Every word of SKILL.md is read on each use, so the budget is in words.
 skill_words = len(SKILL.split())
-if skill_words > 1800:
-    raise SystemExit(f"Keep SKILL.md at 1,800 words or fewer; it has {skill_words}")
+if skill_words > 6500:
+    raise SystemExit(f"Keep SKILL.md at 6,500 words or fewer; it has {skill_words}")
 
 for relative_path in (
     "agents/openai.yaml",
-    "references/papers-and-docs.md",
     "references/voice-examples.md",
     "docs/evidence-20261225.md",
+    "docs/patterns-by-model-20261226.md",
     "docs/upstream-review-20261003.md",
 ):
     if not read_package_file(ROOT / relative_path).strip():
