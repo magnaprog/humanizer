@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.1.0
+
+- Bring back every rule, watched phrase, and example of 3.4.9 word for word. Version 4.0.0 had cut 26 patterns to 13 after testing only the whole skill. [Counts for nine models](docs/patterns-by-model-20261226.md) show that 13 of the 26 patterns reach twice the human rate in at least one model, and that the models differ. GPT-4.1 uses 22 of the 25 listed "AI words" at least twice as often as people do, Gemini 3.1 Pro 19, and Claude Opus 5 only 5.
+- Keep the additions of 4.0.0: protection rules first, editing of marked passages only, a comparison in both directions, newer forms of contrast, announced importance, and the patterns for noun-heavy sentences, even rhythm, and a stiff voice.
+- Correct the list of things to leave alone. GPT-5.6 Sol uses may, often, and generally far more often than people do, so hedges are no longer on it.
+- Reword 13 added sentences that narrowed an old rule, for example "keep every claim" (now "every material claim") and "keep the writer's dashes" (removed).
+- Return a draft, a short review, and a final rewrite for pasted text again.
+- Move the rules for papers and audits back into `SKILL.md`, so that no agent can miss them, and remove `references/papers-and-docs.md`.
+- Raise the cap for `SKILL.md` to 6,500 words, and let a rule go only when a check over several models shows that it does harm.
+
 ## 4.0.0
 
 - Rebuild the pattern list on published measurements. It goes from 26 patterns to 13 and adds noun-heavy sentences, even rhythm, approving words, and a stiff voice. The [evidence page](docs/evidence-20261225.md) names the source for each pattern.

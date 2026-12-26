@@ -40,7 +40,7 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_duplicate_skill_number(self):
         path = self.root / "SKILL.md"
-        path.write_text(path.read_text() + "\n### 1. Contrasts nobody needs\n")
+        path.write_text(path.read_text() + "\n### 1. Not X but Y\n")
         self.assert_rejected("Number SKILL.md patterns")
 
     def test_duplicate_readme_row(self):

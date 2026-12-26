@@ -1,16 +1,16 @@
 # Humanizer
 
-Humanizer edits prose until it reads as if a careful person wrote it for a particular reader. The facts, the limits of the evidence, and the writer's voice stay as they were.
+Humanizer edits repetitive, inflated, or formulaic prose while preserving the writer's meaning. It keeps technical terminology, numerical context, uncertainty, citations, and document conventions intact.
 
-This is a fork of [blader/humanizer](https://github.com/blader/humanizer). Version 4 rebuilds the rules on [published measurements and a test of the skill](docs/evidence-20261225.md). It has 13 patterns, protects the source text first, and ends each edit with a comparison against the source.
+This fork of [blader/humanizer](https://github.com/blader/humanizer) combines upstream's 26-pattern organization with safeguards developed during factual and scientific editing, and adds three patterns from [published measurements and a test of the skill](docs/evidence-20261225.md). Models differ in their habits, so the skill keeps a pattern until a check shows that it does harm ([counts by model](docs/patterns-by-model-20261226.md)). See the [upstream review](docs/upstream-review-20261003.md) for the exact source commits, retained changes, and corrections. It is an editing skill; its patterns do not establish authorship or guarantee detector outcomes.
 
 **Before:**
-> The tool caches results, allowing repeated queries to finish within a second. This matters because analysts run the same query many times a day.
+> The pipeline returns a ranked list of causes, not a single answer.
 
 **After:**
-> The tool caches results, so repeated queries finish within a second. Analysts run the same query many times a day.
+> The pipeline returns multiple causes in ranked order.
 
-It is an editing skill. It cannot tell who wrote a text, and it promises nothing about detectors.
+A necessary scientific contrast should remain. For example, "The measurements are display values, not calibrated reflectance" already states a useful distinction.
 
 ## Installation
 
@@ -39,7 +39,7 @@ Codex discovers user skills under `~/.agents/skills`. See [OpenAI's skill docume
 
 ### Free-code and other compatible agents
 
-For a manual installation, copy the skill directory with its `references` and `docs` folders. Copying `SKILL.md` alone leaves those links unresolved. Follow your agent's configured skill directory.
+For a manual installation, copy the skill directory with its supporting files, including `references/voice-examples.md` and the pages in `docs/` that the skill links. Copying `SKILL.md` alone leaves those links unresolved. Follow your agent's configured skill directory.
 
 On a free-code installation that uses `CLAUDE_CONFIG_DIR`, inspect that setting first. If its `skills/humanizer` is a symlink to Claude Code's skill, one update changes the shared target. Do not create another copy or replace that symlink without checking its purpose.
 
@@ -55,41 +55,89 @@ Before updating shared installations, preserve local modifications and coordinat
 
 Call `/humanizer` with text, a file path, or a writing sample. You can also ask in ordinary language: "Humanize the prose in docs/launch-post.md."
 
-The skill reads the whole text, marks the passages that have a problem, rewrites those, and compares the result with the source in both directions: what the edit added, and what it lost. If nothing needs a change, the text comes back unchanged.
+The skill reads the source, marks the passages that have a problem, drafts changes, checks every material claim and changed term, and reviews paragraph flow. It compares the result with the source in both directions: what the edit added, and what it lost. If nothing needs a change, the text comes back unchanged. Check third-party rewrites against the exact submitted source for changed claims, omissions, and truncation; keep any required verbatim service output separate from edited prose. A supplied writing sample controls voice when compatible with the task. It must not supply invented facts for the current passage.
 
-- **Pasted text** returns the finished text and, if needed, one short note about an unclear fact or a missing detail.
-- **A file** is edited in place. Code, data, and metadata stay as they are.
-- **A review** lists the passages and their problems and changes nothing.
+The user's brief sets the depth of revision and governs authorial voice when an existing draft uses different pronouns. An authorized argument or document rewrite can rebuild the outline and paragraph roles while preserving evidence, scientific meaning, and material qualifications. The skill checks the whole document at the requested scope, including dependencies, captions, similar passages, and cross-references. It explains supported reasoning without inventing research motives or review by human experts. Cross-project examples supply editorial lessons, with proposed changes, adopted revisions, and later corrections kept distinct.
 
-Your instructions, style guide, and writing sample outrank every pattern. A sample supplies style and never facts.
+Author preferences govern pronouns, including a request for impersonal prose in
+a paper with one author. Scientific edits preserve signed values versus absolute
+magnitudes, aggregation order, and the definitions behind table and figure labels.
+An inaccessible source cannot establish the absence of an event or explanation.
 
-For papers, reports, manuals, captions, and READMEs, the skill also reads [papers and documentation](references/papers-and-docs.md). That file covers terms, numbers, evidence limits, figures, argument structure, and the audits you can ask for, such as a word list or a set of annotations.
+For pasted text, the default output contains a draft, a short review, and a final rewrite. A request for a review lists the passages and their problems and changes nothing. File mode edits prose and reports issues separately. Embedded mode follows the parent task's output format. Code, inline commands, mathematical markup, labels, and source links remain intact unless the user authorized changes. Dated audit records, released change notes, frozen/generated content, and template-owned text remain unchanged unless explicitly in scope, including in files with editable prose.
 
-## The 13 patterns
+For a results passage, the skill keeps the comparison and enough quantitative evidence to interpret it. A scientific document review also checks operational wording, the meaning of displayed zeroes and whether readers can follow captions, legends and accompanying instructions in their edition. The skill checks the scope of comparisons in figures, the meaning of bold rankings in tables, and which part of a cited study supports the present argument.
 
-The order carries no ranking. A pattern is a reason to read a passage again.
+A requested annotation review or checklist preserves original IDs, versions, locations, context, decisions, and links to the final passages. The user's color meanings control the review. Overlapping marks and historical versions stay traceable; failed extraction, unresolved meanings, inaccessible sources, and protected passages cannot silently become completed revisions. Reports distinguish inventories, semantic reading, visual inspection, inherited decisions, applied edits, and final checks. Counts demonstrate coverage, not writing quality or authorship. Ordinary rewrites do not acquire mandatory reports.
+
+On request, Humanizer searches a wording list before and after editing, including variant spellings and text inside exhibits. It distinguishes a resource allowance from a measured count and revision history from decisions that affect the interpretation of a result. It checks headings against their sections, uses the requested variety of English, and distinguishes a useful compound or serial list from wording that hides a relationship.
+
+## The 29 patterns
+
+These groups organize editorial checks. They do not rank measured detection strength. Keep a phrase that communicates the intended meaning well, and preserve required notation, supplied voice, and format conventions.
+
+### A. Staging instead of stating
 
 | # | Pattern | Check |
 |---|---------|-------|
-| 1 | **Contrasts nobody needs** | State the claim once. Keep a contrast that corrects a likely misreading. |
-| 2 | **Announced importance** | Cut the announcement and keep the reason. |
-| 3 | **Endings that restate** | Cut the repeated point. Keep a new consequence, decision, or request. |
-| 4 | **Trailing -ing phrases** | Give the phrase a subject and a verb, or cut it. |
-| 5 | **Actions turned into nouns** | Return the action to a verb. Keep terms of the field. |
-| 6 | **Long and approving words** | Take the shorter word if it means the same. |
-| 7 | **Sets of three** | Keep every item that adds something. |
-| 8 | **Even rhythm** | Keep long sentences that read easily, and join short ones that share a thought. |
-| 9 | **A stiff voice** | In informal text, use contractions and speak to the reader. |
-| 10 | **Inflated claims and sales language** | Say what happened or what the thing does. |
-| 11 | **Vague links and borrowed authority** | Name the relation or the source if the text gives it. |
-| 12 | **Leftovers from the chat** | Remove greetings, offers, and notes about the document. |
-| 13 | **Decoration** | Follow the format of the target. |
+| 1 | **Not X but Y** | State the point directly when the whole distinction survives. |
+| 2 | **One-line closers and dramatic fragments** | Remove repetitive closers and opening echoes; keep new interpretations and consequences. |
+| 3 | **Sayings that sound deep** | Clarify the supplied claim without inventing a mechanism. |
+| 4 | **Staged run-up before the point** | Remove empty announcements and stock warm-ups; keep useful questions and reassurance. |
+| 5 | **Arguing with no one** | Keep actual objections, alternatives, and constraints. |
 
-Version 3 also told the editor to vary repeated openings and to avoid the passive voice. People do both at least as often as models, so version 4 leaves them alone.
+### B. Rhythm by rule
+
+| # | Pattern | Check |
+|---|---------|-------|
+| 6 | **Forced triads** | Keep every distinct item and its relationships. |
+| 7 | **Repeated sentence openings** | Improve flow while retaining consistent technical names. |
+| 8 | **Dashes as the universal connector** | Clarify clause relations; preserve notation and style requirements. |
+| 9 | **Stacked qualifiers** | Remove redundant hedges; keep evidence limits. |
+| 10 | **Hyphenated pairs everywhere** | Follow established spelling and grammar. |
+| 11 | **Passive voice and missing subjects** | Name an actor only when the source identifies one. |
+
+### C. Inflation and borrowed authority
+
+| # | Pattern | Check |
+|---|---------|-------|
+| 12 | **Overused AI words** | Prefer precise wording; retain established technical uses. |
+| 13 | **Inflated significance** | Remove empty praise; preserve material interpretations. |
+| 14 | **Vague connection or association** | Name only the relationship established by the source. |
+| 15 | **Shallow -ing riders** | Keep distinct claims and check their support. |
+| 16 | **Sales language** | Replace empty sales framing with supplied information. |
+| 17 | **Borrowed authority** | Preserve material attributions and flag missing support. |
+| 18 | **Avoiding is, are, and has** | Use simpler verbs only when equivalent. |
+
+### D. Formatting by rule
+
+| # | Pattern | Check |
+|---|---------|-------|
+| 19 | **Bold as decoration** | Preserve useful structure, acronym expansions and meaningful table rankings. |
+| 20 | **Decorative headings** | Follow the document template and retain semantic notation. |
+| 21 | **Curly quotation marks** | Follow the target typography. |
+
+### E. Leftovers from the chat and the draft
+
+| # | Pattern | Check |
+|---|---------|-------|
+| 22 | **Chatbot residue** | Remove wrappers that do not belong in the deliverable. |
+| 23 | **Knowledge-limit disclaimers and guesses** | Retain real evidence limits; flag unsupported guesses. |
+| 24 | **A heading repeated in the first sentence** | Remove pure repetition; keep useful definitions. |
+| 25 | **Writing about the document instead of its subject** | Keep necessary methods, provenance, and change history. |
+| 26 | **Re-explaining what the reader knows** | Omit repeated openings and known background only when shared context is visible. |
+
+### F. Habits of the whole text
+
+| # | Pattern | Check |
+|---|---------|-------|
+| 27 | **Actions turned into nouns** | Return the action to a verb; keep terms of the field. |
+| 28 | **Even rhythm** | Keep long sentences that read easily, and join short ones that share a thought. |
+| 29 | **A stiff voice** | In informal text, use contractions and speak to the reader. |
 
 ## Sources and verification
 
-The pattern list started from [Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and upstream Humanizer. The [evidence page](docs/evidence-20261225.md) names the study behind each pattern, the rules that were dropped, the test of this version, and what nobody has shown. The [voice examples](references/voice-examples.md) are optional. Earlier decisions are in the [upstream review](docs/upstream-review-20261003.md) and the [scientific editing notes](docs/scientific-editing-20261005.md).
+The editorial list draws on [Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and upstream Humanizer. These sources describe patterns; they do not validate this fork's performance. The [voice examples](references/voice-examples.md) illustrate preservation of supplied details. The [scientific editing follow-up](docs/scientific-editing-20261005.md) records the 3.4.1 decisions and limited rewrite checks. The [evidence page](docs/evidence-20261225.md) reports the test of version 4.0.0, and the [counts by model](docs/patterns-by-model-20261226.md) show which of nine models has which habit.
 
 Run the package checks with:
 
@@ -100,7 +148,7 @@ npx --yes skills@1.5.20 add . --list
 claude plugin validate .
 ```
 
-These checks cover the structure of the package. They say nothing about the quality of a rewrite.
+Package checks establish structural consistency and discoverability. They do not prove the quality of arbitrary rewrites. The review document records the manual semantic checks and their limits.
 
 ## Version history
 
