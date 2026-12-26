@@ -84,13 +84,24 @@ No version removes the sets of three, and all of them leave more nouns for actio
 
 **Sixteen human articles.** The median share of words changed was 20% with 3.4.9, 7% with 4.0.0, and 11% with 4.1.0. Version 4.1.0 still changed 46% of one article.
 
-**Sixteen new model drafts, chosen because they are full of the phrases that 4.0.0 had dropped,** four each from the four newest models. The drafts held 148 such phrases. After the edit, 76 were left with 3.4.9, 82 with 4.0.0, and 78 with 4.1.0. Eight of the drafts were also edited by GPT-6.3 Astra in Codex, with the draft of 4.1.0: of 87 phrases, 51, 55, and 53 were left. Most of what remains is topic words such as "API key" and "legacy". For the edits by Claude Opus 5.6, a second session flagged 35, 29, and 36 of 384 facts as changed or lost. Many of these are praise that the skill is meant to cut, such as "stunning".
+**Sixteen new model drafts, chosen because they are full of the phrases that 4.0.0 had dropped,** four each from the four newest models. The drafts held 148 such phrases. After the edit, 76 were left with 3.4.9, 82 with 4.0.0, and 78 with 4.1.0. Most of what remains is topic words such as "API key" and "legacy". A second session flagged 35, 29, and 36 of 384 facts as changed or lost. Many of these are praise that the skill is meant to cut, such as "stunning".
 
-In both sets, the differences in flagged facts between 4.1.0 and the other two versions are within chance (the 95% intervals include zero). So we found no harm from the shorter version 4.0.0 with these two editors, which seem to know these habits without the list. That does not justify the removal. Two editors are not all editors, and the tables above show how much models differ.
+Three other models edited eight of these drafts, which hold 87 such phrases. The two open-weight models did so twice. The table gives the phrases that were left:
+
+| Editor | 3.4.9 | 4.0.0 | 4.1.0 |
+|---|---:|---:|---:|
+| Claude Opus 5.6 | 56 | 61 | 61 |
+| GPT-6.3 Astra (a draft of 4.1.0) | 51 | 55 | 53 |
+| Gemma 4 12B, two runs | 57, 62 | 68, 61 | 62, 63 |
+| gpt-oss-20b, two runs | 73, 67 | 71, 69 | 72, 73 |
+
+In the first run, Gemma left more phrases with 4.0.0 than with 3.4.9. The second run did not repeat that. gpt-oss-20b also put 5 to 13 long dashes into drafts that had none, in spite of pattern 8. We did not check the facts in the edits by these three models.
+
+In both sets, the differences in flagged facts between 4.1.0 and the other two versions are within chance (the 95% intervals include zero). With each of the four editors, the three versions leave about the same number of phrases. So we found no clear harm from the shorter version 4.0.0. That does not justify the removal. Four editors are not all editors, and the tables above show how much models differ.
 
 ## Limits
 
-All counted texts are English web articles, with one prompt for each model. Graphite is a marketing agency, and its study is not peer reviewed. Rates of rare phrases rest on few uses. Other model families, chat answers, and scientific papers were not counted. Only two models were tested as editors, and none of them was a Gemini, Grok, or open-weight model. A language model wrote the search rules, ran the test, and wrote this page. No human reader has judged the rewrites.
+All counted texts are English web articles, with one prompt for each model. Graphite is a marketing agency, and its study is not peer reviewed. Rates of rare phrases rest on few uses. Other model families, chat answers, and scientific papers were not counted. Only four models were tested as editors, and none of them was a Gemini or Grok model. Two runs of the same model and version differ by up to 7 of the 87 phrases, so small differences between versions mean little. A language model wrote the search rules, ran the test, and wrote this page. No human reader has judged the rewrites.
 
 ## Rule for later changes
 
